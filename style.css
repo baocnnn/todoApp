@@ -1,39 +1,40 @@
 /* Styling for the entire app container */
 #app {
-    max-width: 400px;
     margin: 0 auto;
     padding: 20px;
 }
 
-/* Styling for the task list */
-ul {
-    list-style-type: none;
-    padding: 0;
+/* Styling for table */
+table, #taskList{
+    width:100%;
+    margin: auto;
+    padding: 1%;
+    background-color: aliceblue;
+    box-shadow: 1px 1px 1px aliceblue;
+    border-radius: 5%;
+    border-collapse: collapse;
 }
 
-
-/* Styling for individual tasks in the list */
-li {
-    display: flex;
-    align-items: center;
-    margin-bottom: 10px;
+/* Styling for table cell */
+td{
+    padding: 1%;
+    text-align: center;
 }
 
-/* Styling for the checkbox in each task */
-li input[type="checkbox"] {
-    margin-right: 10px;
-}
-
-/* Styling for the task description in each task */
-li .task {
-    flex-grow: 1;
-}
-
-/* Styling for the "Add Task" button */
+/* Styling for button */
 button {
     background-color: #007BFF;
     color: white;
     border: none;
     padding: 8px 16px;
     cursor: pointer;
+}
+/* Styling for form */
+form{
+    padding: 1%;
+    margin: 1%;
+    background-color: azure;
+    box-shadow: 1px 1px 1px 1px gray;
+    display: flex;
+    flex-direction: column;
 }
