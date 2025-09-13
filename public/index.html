@@ -9,16 +9,44 @@
 <body>
     <div id="app">
         <h1>To-Do App</h1>
-        <input type="text" id="taskInput" placeholder = "Enter the name of the task">
+        <form id="addTaskForm" style="display: none;">
+            <label for="taskName">Task name:</label>
+            <input type="text" name="taskName" id="taskName" required>
+            
+            <label for="description">Description:</label>
+            <input type="text" name="description" id="description">
+
+            <label for="dueDate">Due date:</label>
+            <input type="date" name="dueDate" id="dueDate">
+
+            <label for="dueTime">Due time:</label>
+            <input type="time" name="dueTime" id="dueTime">
+
+            <button type="submit">Submit</button>
+        </form>
         <button id="addTask">Add Task</button>
             <p>
                 <i>
                     the checkbox against a task to mark it as "Complete"
                 </i>
             </p>
-            <label for="showCompleted">Show Completed Tasks</label>
-            <input type="checkbox"id="showCompleted">
-            <ul id="taskList"></ul>
+            <div>
+                <button id="showAll">All</button>
+                <button id="showActive">Active</button>
+                <button id="showCompleted">Completed</button>
+            </div>
+            <table>
+                <thead>
+                    <th></th>
+                    <th>Task Name</th>
+                    <th>Description</th>
+                    <th>Due Date and Time</th>
+                    <th>Action</th>
+                </thead>
+                <tbody id="taskList">
+
+                </tbody>
+            </table>
             
     </div>
     
