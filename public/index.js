@@ -6,8 +6,8 @@ const showActiveButton = document.getElementById('showActive');
 const showCompletedButton = document.getElementById('showCompleted');
 const addTaskForm = document.getElementById("addTaskForm");
 
-
-const tasks = [];
+const tasksFromStorage = JSON.parse(localStorage.getItem('tasks'));
+const tasks = tasksFromStorage != null ? tasksFromStorage : [];
 
 addTaskButton.addEventListener('click', () => {
     addTaskForm.style.display = ""; });
@@ -17,7 +17,7 @@ showAllButton.addEventListener('click', () => renderFilteredTasks('all') );
 showActiveButton.addEventListener('click', () => renderFilteredTasks('active') );
 showCompletedButton.addEventListener('click', () => renderFilteredTasks('completed') );
 
-addTaskForm.addEventListener("submit", () => {
+addTaskForm.addEventListener("submit", (event) => {
     event.preventDefault();
     const taskName = document.getElementById("taskName").value;
     const description = document.getElementById("description").value;
@@ -45,9 +45,15 @@ function addTask(taskName, description, dueDateAndTime) {
         completed: false, 
         deleted: false
     };
-    tasks.push(newTask); //adds new task to array
+    saveTaskToLocalStorage(newTask); //adds new task to array
     renderFilteredTasks('all'); //update list
 }
+
+function saveTaskToLocalStorage(task) {
+    tasks.push(task);
+    localStorage.setItem('tasks', JSON.stringify(tasks));
+}
+
 function renderFilteredTasks(filterType){
     const filteredTasks = filterTasks(filterType);
     renderTasks(filteredTasks);
@@ -109,14 +115,16 @@ function renderTasks(filteredTasks) {
      
 function deleteTask(index) {
     tasks[index].deleted = true;
+    localStorage.setItem('tasks', JSON.stringify(tasks));
     renderFilteredTasks('all'); //update list
 
 }
 
 function toggleCompletion(index) {
     tasks[index].completed = !tasks[index].completed;
+    localStorage.setItem('tasks', JSON.stringify(tasks));
     renderFilteredTasks('all'); //update list
 
 }
 
-renderFilteredTasks();
+renderFilteredTasks('all');
